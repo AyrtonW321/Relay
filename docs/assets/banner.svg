@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Relay: one task passed between Claude Code and Antigravity">
+  <rect width="1200" height="360" rx="20" fill="#0d1117"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="70" y="160" font-size="54" font-weight="700" fill="#f0f6fc">Relay</text>
+    <text x="72" y="205" font-size="21" fill="#8b949e">one agent runs out,</text>
+    <text x="72" y="238" font-size="21" fill="#8b949e">the other carries on</text>
+  </g>
+  <g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M650 150 C720 70 950 70 1020 150"/>
+    <path d="M1006 144 L1020 150 L1023 135"/>
+    <path d="M1020 210 C950 290 720 290 650 210"/>
+    <path d="M664 216 L650 210 L647 225"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">
+    <rect x="520" y="156" width="260" height="48" rx="10" fill="#2dd4bf"/>
+    <text x="650" y="187" text-anchor="middle" fill="#0d1117" font-weight="700">Claude Code</text>
+    <rect x="890" y="156" width="240" height="48" rx="10" fill="#161b22" stroke="#2dd4bf"/>
+    <text x="1010" y="187" text-anchor="middle" fill="#f0f6fc">Antigravity</text>
+    <text x="835" y="70" text-anchor="middle" fill="#8b949e">brief.md</text>
+    <text x="835" y="308" text-anchor="middle" fill="#8b949e">brief.reply.md</text>
+  </g>
+</svg>

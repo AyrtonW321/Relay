@@ -1,0 +1,5 @@
+design.md
+plan.md
+__pycache__/
+*.bak
+*.log
