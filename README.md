@@ -117,6 +117,7 @@ user folder and `<python>` with the full path to `python.exe`, written with the 
 | --------------------------------------- | --------------------------------------------------------- |
 | `/relay <agent> [build\|review] <task>` | Writes a brief and starts that agent on it                |
 | `/relay check`                          | Reads the reply and verifies it                           |
+| `/relay handoff [what comes next]`      | Writes a handoff for a new chat of the same agent         |
 | `/relay auto on`                        | Switches automatically at limits, in this project         |
 | `/relay auto off`                       | Turns that off                                            |
 | `/relay status`                         | Shows switch records, whether Claude is out and agy quota |
@@ -142,6 +143,10 @@ In a project that is turned on:
 - A task switches once, so the two agents can't bounce it back and forth.
 
 The receiving agent is told not to commit or push.
+
+When a chat gets too long, `/relay handoff` saves the goal, current state, failed attempts and next steps
+to `~/.relay/<project>/handoffs/`, then gives you one line to paste into a new chat. Use it from Claude to
+Claude or from `agy` to `agy`. The new chat gets that summary, not the full conversation.
 
 ## Settings
 

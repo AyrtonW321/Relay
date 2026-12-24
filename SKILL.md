@@ -1,6 +1,6 @@
 ---
 name: relay
-description: Use when the user types /relay, asks to give, pass or send work to a named coding agent (agy, Antigravity, Gemini, Claude, Codex, ChatGPT), asks to have one of them build or review something ("have agy review this"), asks for a pre-ship check ("check this before I ship"), asks to turn auto-switching on or off ("/relay auto on|off"), asks to take a switched task back ("take it back"), or asks what that agent did or found ("check what gemini did"). Takes these over orca-cli and orchestration unless the user mentions Orca. Not for API, SDK, key or model-choice questions about those products, and not for a handoff that names no agent.
+description: Use when the user types /relay, asks to give, pass or send work to a named coding agent (agy, Antigravity, Gemini, Claude, Codex, ChatGPT), asks to have one of them build or review something ("have agy review this"), asks for a pre-ship check ("check this before I ship"), asks to turn auto-switching on or off ("/relay auto on|off"), asks to take a switched task back ("take it back"), wants to continue this conversation in a fresh chat of the same agent ("/relay handoff", "hand off to a new chat", "this chat is getting too long"), or asks what that agent did or found ("check what gemini did"). Takes these over orca-cli and orchestration unless the user mentions Orca. Not for API, SDK, key or model-choice questions about those products.
 ---
 
 # Relay
@@ -24,6 +24,7 @@ Files:
 - Brief: `<yyyymmdd-hhmm>-<slug>.md`. If that name exists here or in `done/`, add `-2`.
 - Reply: the brief's name ending in `.reply.md`
 - Finished pairs: `done/`
+- Same-agent handoffs: `handoffs/<yyyymmdd-hhmm>-<slug>.md`. These get no reply and are not open briefs
 - Switch records: `switch-<chat id>.json`
 - Config: `~/.relay/config.json` (`projects`, `claude_model` default `claude-sonnet-5-6`, `threshold` default `0.05`)
 
@@ -89,6 +90,54 @@ Write <absolute reply path> with:
 - Status: done, partly done, or blocked
 - <build: files changed, and each check run with its output. review: findings, each with file, line, severity and why, then a verdict>
 - Open questions
+```
+
+## Hand off to a new chat of the same agent
+
+`/relay handoff [what comes next]`, or "hand off to a new chat". Use this when the conversation is long or going in circles and the user wants a fresh chat of the same agent (Claude to Claude, agy to agy) to continue it. The new chat takes over from this one: no role, no reply file, no check. If the user names a different agent, use Send.
+
+1. Review the whole conversation, not only the last few turns. Run `git status` and `git log --oneline -5`, and list open briefs in the project folder that still await a reply or a check.
+2. Write `~/.relay/<project>/handoffs/<yyyymmdd-hhmm>-<slug>.md` (absolute path; add `-2` if it exists) with every heading below, in this order. Write it for an agent that has seen none of this. Quote errors exactly, name files and lines, and leave out keys, passwords and tokens. If the user said what comes next, build "Next steps" around it.
+3. Copy this line to the clipboard (`Set-Clipboard`, `clip.exe` or `pbcopy`) and print it. Keep the wording: Relay's hooks read "and follow it" as a brief that expects a reply, and a handoff has none.
+
+   ```text
+   Read <absolute handoff path> and continue from where we left off.
+   ```
+
+4. Tell the user to open a new chat of the same agent in the "Work in" folder and paste it. Then end your turn and leave the project files alone, so two chats do not edit them at once.
+
+```markdown
+# Handoff: <goal in one sentence>
+
+## Work in
+<absolute folder, branch, current commit, and `git status --porcelain` output or "clean">
+
+## Goal
+<the end state the user wants, not the current sub-task>
+
+## Current state
+<what works and how that was checked. What is broken, with the exact symptom or error. Open Relay briefs, by path, or "none">
+
+## Files in play
+<each file that matters, with one line on why>
+
+## Already tried
+<each failed approach and why it failed, or "Nothing yet">
+
+## Best theory
+<the path you think is right, and the evidence. Say what is unproven>
+
+## Next steps
+<ordered actions with file paths and commands. The first must be doable at once>
+
+## Constraints
+<what the user asked for or ruled out in this conversation, including anything about committing or pushing, and environment quirks>
+
+## Memory pointers
+<if claude-mem's search tools are available: the few observation IDs that matter and one or two searches worth repeating. Otherwise "none">
+
+## Start here
+Tell the user in a few lines what you understood, check "Work in" against the current git state, then begin "Next steps".
 ```
 
 ## Check

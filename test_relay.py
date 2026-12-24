@@ -1063,6 +1063,12 @@ class TestReviewFixes(RelayTestBase):
         self.assertNotIn("~/.agents/skills/relay/relay.py", skill)
         self.assertIn('"$HOME/.agents/skills/relay/relay.py"', skill)
 
+    def test_handoff_line_is_not_read_as_a_brief(self) -> None:
+        skill = (Path(__file__).resolve().parent / "SKILL.md").read_text(encoding="utf-8")
+        line = next(ln.strip() for ln in skill.splitlines() if ln.strip().startswith("Read <absolute handoff path>"))
+        path = (relay.relay_home() / "demo" / "handoffs" / "20261224-0900-x.md").as_posix()
+        self.assertIsNone(relay.receiving_reply(line.replace("<absolute handoff path>", path)))
+
     def test_record_found_after_cd_to_other_folder(self) -> None:
         proj_a = self.tmp / "folder-a"
         proj_b = self.tmp / "folder-b"
